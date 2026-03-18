@@ -1,13 +1,473 @@
-body {
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  padding: 0;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+body {
+  font-family: 'Nunito', sans-serif;
+  background: linear-gradient(135deg, #f4c5b2 0%, #c5dff8 50%, #b8e8f0 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ───── Contenedor principal ───── */
+.contenedor-principal {
+  display: flex;
+  gap: 32px;
+  width: 780px;
+  min-height: 500px;
+  align-items: flex-start;
+}
+
+/* ───── Panel izquierdo (formulario) ───── */
+.panel-formulario {
+  width: 300px;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 32px 28px 28px;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.08);
+  position: relative;
+  overflow: hidden;
+}
+
+.panel-formulario h2 {
+  font-size: 22px;
+  font-weight: 800;
+  color: #2d2d2d;
+  margin-bottom: 24px;
+}
+
+.etiqueta-campo {
+  font-size: 12px;
+  font-weight: 700;
+  color: #888;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.campo-nombre {
+  width: 100%;
+  border: 1.5px solid #e8e8f0;
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-size: 14px;
+  font-family: 'Nunito', sans-serif;
+  color: #2d2d2d;
+  outline: none;
+  transition: border-color 0.2s;
+  background: #fafafa;
+  margin-bottom: 20px;
+}
+
+.campo-nombre:focus {
+  border-color: #7c5cbf;
+}
+
+.campo-nombre::placeholder {
+  color: #ccc;
+}
+
+/* Botón crear tarea */
+.boton-crear {
+  width: 140px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: none;
+  background: #7c5cbf;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'Nunito', sans-serif;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.boton-crear:hover {
+  background: #6a4aad;
+  transform: translateY(-1px);
+}
+
+.boton-crear:active {
+  transform: scale(0.97);
+}
+
+/* Ilustración decorativa */
+.ilustracion-decorativa {
+  margin-top: 24px;
+  text-align: center;
+}
+
+/* ───── Panel derecho (lista) ───── */
+.panel-lista {
+  flex: 1;
+}
+
+.panel-lista h1 {
+  font-size: 32px;
+  font-weight: 800;
+  color: #f0a070;
+  margin-bottom: 4px;
+  line-height: 1.1;
+}
+
+.panel-lista h1 span {
+  color: #6b8cba;
+}
+
+/* Contador */
+.seccion-contador {
+  margin-bottom: 20px;
+}
+
+.seccion-contador p {
+  font-size: 13px;
+  color: #555;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.numero-resaltado {
+  color: #7c5cbf;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.numero-total {
+  color: #7c5cbf;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* Barra de progreso */
+.barra-progreso {
+  height: 5px;
+  background: #e8e8f0;
+  border-radius: 99px;
+  margin-bottom: 18px;
+  overflow: hidden;
+}
+
+.relleno-progreso {
+  height: 100%;
+  background: linear-gradient(90deg, #a78fe8, #7c5cbf);
+  border-radius: 99px;
+  transition: width 0.5s cubic-bezier(.4, 0, .2, 1);
+}
+
+/* Barra de búsqueda */
+.fila-input {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.fila-input input {
+  flex: 1;
+  border: 1.5px solid #e8e8f0;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-family: 'Nunito', sans-serif;
+  color: #2d2d2d;
+  outline: none;
+  background: #fff;
+  transition: border-color 0.2s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.fila-input input:focus {
+  border-color: #7c5cbf;
+}
+
+.fila-input input::placeholder {
+  color: #ccc;
+}
+
+/* Botón buscar */
+.boton-buscar {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  border: none;
+  background: #fff;
+  color: #7c5cbf;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  transition: background 0.2s;
+  flex-shrink: 0;
+}
+
+.boton-buscar:hover {
+  background: #f3eeff;
+}
+
+/* Lista de tareas */
+.lista-tareas {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Elemento de tarea */
+.elemento-tarea {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 14px 18px;
+  border: 1.5px solid transparent;
+  transition: all 0.2s;
+  animation: aparecerTarea 0.3s ease;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+
+@keyframes aparecerTarea {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.elemento-tarea:hover {
+  border-color: #e0d6f7;
+  box-shadow: 0 4px 18px rgba(124, 92, 191, 0.1);
+}
+
+/* Tarea completada */
+.tarea-completada {
+  background: #fafafa;
+  opacity: 0.65;
+}
+
+/* Checkbox */
+.caja-seleccion {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #d0c8e8;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.2s;
+  background: #fff;
+}
+
+.caja-seleccion.seleccionada {
+  background: #a78fe8;
+  border-color: #a78fe8;
+}
+
+.caja-seleccion svg {
+  display: none;
+}
+
+.caja-seleccion.seleccionada svg {
+  display: block;
+}
+
+/* Texto de la tarea */
+.texto-tarea {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2d2d2d;
+  line-height: 1.4;
+  transition: all 0.2s;
+}
+
+.tarea-completada .texto-tarea {
+  text-decoration: line-through;
+  color: #bbb;
+}
+
+/* Botón eliminar */
+.boton-eliminar {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #ddd;
+  padding: 2px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s;
+  flex-shrink: 0;
+}
+
+.boton-eliminar:hover {
+  color: #ef4444;
+}
+
+/* Estado vacío */
+.estado-vacio {
+  text-align: center;
+  padding: 40px 0;
+  color: #ccc;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.icono-festejo {
+  font-size: 36px;
+  margin-bottom: 8px;
+}
+
+/* Botón ocultar completadas */
+.boton-ocultar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #aaa;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'Nunito', sans-serif;
+  margin-top: 14px;
+  padding: 4px 0;
+  transition: color 0.2s;
+}
+
+.boton-ocultar:hover {
+  color: #7c5cbf;
+}
+
+/* ───── Botón flotante / FAB ───── */
+.boton-flotante {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #a78fe8, #7c5cbf);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 26px;
+  box-shadow: 0 8px 20px rgba(124, 92, 191, 0.4);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.boton-flotante:hover {
+  transform: scale(1.08);
+  box-shadow: 0 12px 28px rgba(124, 92, 191, 0.5);
+}
+
+.boton-flotante:active {
+  transform: scale(0.96);
+}
+
+/* ───── Modal ───── */
+.fondo-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.4);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: aparecerFondo 0.2s ease;
+}
+
+@keyframes aparecerFondo {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.cuadro-modal {
+  background: #fff;
+  border-radius: 24px;
+  padding: 28px 24px;
+  width: 300px;
+  box-shadow: 0 20px 50px rgba(17, 24, 39, 0.2);
+  animation: saltarModal 0.25s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+@keyframes saltarModal {
+  from { opacity: 0; transform: scale(0.85) translateY(20px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.cuadro-modal h3 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #2d2d2d;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.cuadro-modal textarea {
+  width: 100%;
+  border: 1.5px solid #e8e8f0;
+  border-radius: 12px;
+  padding: 12px;
+  font-size: 14px;
+  font-family: 'Nunito', sans-serif;
+  color: #2d2d2d;
+  resize: none;
+  height: 90px;
+  outline: none;
+  transition: border-color 0.2s;
+  margin-bottom: 16px;
+}
+
+.cuadro-modal textarea:focus {
+  border-color: #7c5cbf;
+}
+
+.acciones-modal {
+  display: flex;
+  gap: 10px;
+}
+
+.boton-cancelar {
+  flex: 1;
+  padding: 11px;
+  border-radius: 12px;
+  border: 1.5px solid #e8e8f0;
+  background: #fff;
+  color: #888;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'Nunito', sans-serif;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.boton-cancelar:hover {
+  background: #f5f3ff;
+}
+
+.boton-anadir {
+  flex: 1;
+  padding: 11px;
+  border-radius: 12px;
+  border: none;
+  background: linear-gradient(135deg, #a78fe8, #7c5cbf);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: 'Nunito', sans-serif;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.boton-anadir:hover {
+  opacity: 0.9;
 }
